@@ -32,3 +32,86 @@ button,a{-webkit-tap-highlight-color:transparent}
 @keyframes sceneReveal{from{opacity:0;filter:brightness(.55);transform:translate(-50%,-48%) scale(.985)}to{opacity:1;filter:brightness(1);transform:translate(-50%,-50%) scale(1)}}
 @media(max-aspect-ratio:4/5){.scene-art,.home-hotspots,.sparkle-layer{width:min(100vw,177.7778svh)}.hotspot{min-height:0;height:25%;top:61.8%}.back-hotspot{min-height:0}.back-hotspot span{height:25%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Experimental layered atmosphere: the original artwork stays intact underneath. */
+.scene-art{z-index:0;will-change:transform,opacity}
+.atmosphere-layer{position:absolute;z-index:1;left:50%;top:50%;width:min(100vw,177.7778svh);aspect-ratio:16/9;overflow:hidden;transform:translate(-50%,-50%);pointer-events:none;isolation:isolate}
+.atmosphere-layer::before,.atmosphere-layer::after{content:"";position:absolute;inset:-10%;pointer-events:none}
+.atmosphere-layer::before{z-index:0;background:radial-gradient(ellipse at 50% 32%,#ffd18a26 0,transparent 40%),radial-gradient(ellipse at 15% 72%,#bd58ff14 0,transparent 34%),radial-gradient(ellipse at 88% 30%,#fd8eae14 0,transparent 32%);animation:ambientBreathe 16s ease-in-out infinite alternate;mix-blend-mode:screen}
+.atmosphere-layer::after{z-index:0;background:linear-gradient(125deg,transparent 25%,#ffd18a08 47%,#bf6dff0c 55%,transparent 72%);background-size:180% 180%;animation:ambientShift 24s ease-in-out infinite alternate}
+.focal-glow{position:absolute;z-index:1;display:block;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd98b42 0,#ffd18a1b 28%,#a94de00a 52%,transparent 72%);mix-blend-mode:screen;animation:glowBreathe 7.5s ease-in-out infinite alternate}
+.glow-logo{left:39%;top:10%;width:22%;animation-delay:-2.2s}
+.glow-cat{left:2%;top:60%;width:27%;background:radial-gradient(circle,#f3a4d42a 0,#f07bd118 34%,transparent 70%);animation-delay:-4s}
+.glow-headphones{left:12%;top:24%;width:24%;background:radial-gradient(circle,#a94de02c 0,#a94de00d 44%,transparent 72%);animation-delay:-1s}
+.glow-volleyball{right:4%;top:22%;width:24%;background:radial-gradient(circle,#ffd18a30 0,#ffd18a0d 42%,transparent 72%);animation-delay:-5.5s}
+.glow-candy{right:3%;top:48%;width:22%;background:radial-gradient(circle,#f07bd132 0,#f07bd10d 48%,transparent 72%);animation-delay:-3.2s}
+.atmosphere-message .glow-logo{top:2%;width:18%;left:41%;opacity:.72}
+.atmosphere-message .glow-headphones{top:18%;left:6%;width:22%}
+.atmosphere-message .glow-volleyball{top:14%;right:2%;width:23%}
+.atmosphere-message .glow-candy{top:43%;right:2%;width:20%}
+.atmosphere-message .glow-paper{left:31%;top:27%;width:42%;aspect-ratio:1.25;background:radial-gradient(ellipse,#ffd18a16 0,#ffd18a09 45%,transparent 74%);animation-delay:-2.7s}
+.particle-field{position:absolute;z-index:2;inset:0;transform:translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0);transition:transform 700ms cubic-bezier(.2,.7,.2,1);will-change:transform}
+.particle-field i{position:absolute;left:var(--x);top:var(--y);display:block;width:var(--size);height:var(--size);border-radius:50%;background:var(--particle-color,#ffe2a6);box-shadow:0 0 7px 2px #ffe8bd88,0 0 18px 4px #b55eff38;opacity:.7;animation:particleDrift var(--duration,17s) ease-in-out var(--delay,0s) infinite alternate;will-change:transform,opacity}
+.depth-far{--particle-color:#f7deb2;opacity:.54}
+.depth-mid{--particle-color:#ffd18a;opacity:.82}
+.depth-near{--particle-color:#f6b1e8;opacity:.86}
+.depth-far i:nth-child(1){--x:8%;--y:18%;--size:2px;--duration:21s;--delay:-12s;--dx:12px;--dy:-20px}
+.depth-far i:nth-child(2){--x:29%;--y:14%;--size:2px;--duration:26s;--delay:-7s;--dx:-14px;--dy:14px}
+.depth-far i:nth-child(3){--x:52%;--y:83%;--size:3px;--duration:22s;--delay:-17s;--dx:12px;--dy:-16px}
+.depth-far i:nth-child(4){--x:79%;--y:18%;--size:2px;--duration:24s;--delay:-4s;--dx:-12px;--dy:18px}
+.depth-far i:nth-child(5){--x:92%;--y:70%;--size:2px;--duration:20s;--delay:-14s;--dx:-14px;--dy:-18px}
+.depth-mid i:nth-child(1){--x:17%;--y:46%;--size:4px;--duration:14s;--delay:-8s;--dx:14px;--dy:-24px}
+.depth-mid i:nth-child(2){--x:38%;--y:28%;--size:3px;--duration:16s;--delay:-3s;--dx:-12px;--dy:20px}
+.depth-mid i:nth-child(3){--x:63%;--y:79%;--size:4px;--duration:15s;--delay:-11s;--dx:16px;--dy:-17px}
+.depth-mid i:nth-child(4){--x:84%;--y:42%;--size:3px;--duration:17s;--delay:-6s;--dx:-15px;--dy:18px}
+.depth-mid i:nth-child(5){--x:54%;--y:10%;--size:3px;--duration:14s;--delay:-13s;--dx:10px;--dy:24px}
+.depth-near i:nth-child(1){--x:11%;--y:67%;--size:5px;--duration:12s;--delay:-9s;--dx:18px;--dy:-17px}
+.depth-near i:nth-child(2){--x:34%;--y:86%;--size:4px;--duration:13s;--delay:-4s;--dx:-14px;--dy:-20px}
+.depth-near i:nth-child(3){--x:72%;--y:15%;--size:4px;--duration:11s;--delay:-7s;--dx:12px;--dy:24px}
+.depth-near i:nth-child(4){--x:89%;--y:56%;--size:5px;--duration:12s;--delay:-2s;--dx:-18px;--dy:-16px}
+.depth-near i:nth-child(5){--x:58%;--y:49%;--size:3px;--duration:15s;--delay:-12s;--dx:12px;--dy:-22px}
+.atmosphere-message .depth-near{--particle-color:#e9abf2}
+.orbiting-sigil{position:absolute;z-index:3;display:block;color:#ffe3ae;font-family:'Caveat',cursive;font-size:clamp(15px,2vw,30px);line-height:1;text-shadow:0 0 12px #ffd18a88,0 0 28px #ba63ff55;opacity:.58;animation:sigilFloat 9s ease-in-out infinite alternate;will-change:transform,opacity}
+.sigil-home-one{left:6%;top:39%;animation-delay:-3s}
+.sigil-home-two{right:8%;top:18%;color:#f3a5e8;animation-delay:-6s}
+.sigil-home-three{left:70%;top:86%;font-size:clamp(12px,1.4vw,21px);animation-delay:-1s}
+.sigil-message-one{left:7%;top:23%;animation-delay:-4s}
+.sigil-message-two{right:8%;top:67%;color:#f3a5e8;animation-delay:-2s}
+.sigil-message-three{right:13%;top:21%;font-size:clamp(13px,1.5vw,23px);animation-delay:-7s}
+.light-sweep{position:absolute;z-index:4;top:-8%;bottom:-8%;left:-32%;width:22%;transform:skewX(-14deg);background:linear-gradient(90deg,transparent,#fff2d80a 24%,#ffe1a826 48%,#c884ff14 62%,transparent);mix-blend-mode:screen;opacity:.64;animation:lightSweep 18s cubic-bezier(.45,0,.2,1) infinite;will-change:transform}
+.atmosphere-message .light-sweep{animation-duration:21s;opacity:.5}
+.hotspot::before,.back-hotspot span::before{content:"";position:absolute;inset:-5px;border:1px solid #ffe3ae66;border-radius:999px;box-shadow:0 0 18px #ffd18a55,0 0 36px #b14de044;opacity:0;pointer-events:none;transition:opacity 280ms ease,transform 280ms ease}
+.hotspot:hover::before,.hotspot:focus-visible::before,.back-hotspot span:hover::before,.back-hotspot:focus-visible span::before{opacity:.8;transform:scale(1.035)}
+.hotspot:active::before,.back-hotspot:active span::before{opacity:1;transform:scale(.985)}
+.screen.is-entering .scene-art{animation:pageArtEnter 1.18s cubic-bezier(.2,.7,.2,1) both}
+.screen.is-leaving .scene-art{animation:pageArtExit .62s cubic-bezier(.7,0,.84,0) both}
+.screen.is-entering .atmosphere-layer{animation:layerReveal 900ms cubic-bezier(.2,.7,.2,1) both}
+.screen.is-leaving .atmosphere-layer{animation:layerFade 520ms ease both}
+.screen.is-entering .sparkle-layer i{animation-duration:3.2s}
+.screen.is-entering .home-hotspots{animation:controlsArrive 780ms 180ms cubic-bezier(.18,.8,.2,1) both}
+.screen.is-entering .back-hotspot span{animation:controlsArrive 760ms 420ms cubic-bezier(.18,.8,.2,1) both}
+.message-screen.is-entering .message-art{animation:messageReveal 1.3s cubic-bezier(.2,.72,.22,1) both}
+.home-screen.is-leaving .home-hotspots,.message-screen.is-leaving .back-hotspot span{animation:controlsDepart 420ms ease both}
+@keyframes ambientBreathe{from{transform:translate3d(-1.5%,1%,0) scale(.98);opacity:.68}to{transform:translate3d(1.5%,-1%,0) scale(1.04);opacity:1}}
+@keyframes ambientShift{from{background-position:0% 50%;opacity:.44}to{background-position:100% 50%;opacity:.9}}
+@keyframes glowBreathe{from{transform:scale(.88);opacity:.36}to{transform:scale(1.08);opacity:.82}}
+@keyframes particleDrift{0%,100%{transform:translate3d(0,0,0) scale(.75);opacity:.28}50%{transform:translate3d(var(--dx,12px),var(--dy,-16px),0) scale(1.18);opacity:1}}
+@keyframes sigilFloat{0%{transform:translate3d(0,8px,0) rotate(-8deg);opacity:.34}100%{transform:translate3d(7px,-11px,0) rotate(5deg);opacity:.72}}
+@keyframes lightSweep{0%,18%{transform:translateX(0) skewX(-14deg);opacity:0}28%{opacity:.64}72%{opacity:.52}100%{transform:translateX(650%) skewX(-14deg);opacity:0}}
+@keyframes pageArtEnter{from{opacity:0;filter:brightness(.66);transform:translate(-50%,-47%) scale(.985)}to{opacity:1;filter:brightness(1);transform:translate(-50%,-50%) scale(1)}}
+@keyframes pageArtExit{from{opacity:1;filter:brightness(1);transform:translate(-50%,-50%) scale(1)}to{opacity:0;filter:brightness(.8);transform:translate(-50%,-52%) scale(.99)}}
+@keyframes messageReveal{from{opacity:.25;filter:brightness(.68);clip-path:inset(0 0 100% 0);transform:translate(-50%,-48%) scale(.985)}to{opacity:1;filter:brightness(1);clip-path:inset(0 0 0 0);transform:translate(-50%,-50%) scale(1)}}
+@keyframes layerReveal{from{opacity:0}to{opacity:1}}
+@keyframes layerFade{from{opacity:1}to{opacity:0}}
+@keyframes controlsArrive{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
+@keyframes controlsDepart{to{opacity:0}}
+main{position:relative;min-height:100svh;overflow:hidden}
+.screen{position:absolute;inset:0;z-index:0;height:100svh;min-height:100svh}
+.screen.is-entering{z-index:2;pointer-events:none}
+.screen.is-leaving{z-index:1}
+.screen.is-leaving{pointer-events:none}
+.screen.is-ready .scene-art{animation:none;opacity:1;filter:none;clip-path:inset(0);transform:translate(-50%,-50%)}
+@media(max-width:700px){.focal-glow{opacity:.68}.light-sweep{width:28%;opacity:.36;animation-duration:24s}.particle-field.depth-near i:nth-child(5),.particle-field.depth-far i:nth-child(5){display:none}.orbiting-sigil{opacity:.45}}
+@media(max-aspect-ratio:4/5){.atmosphere-layer{width:min(100vw,177.7778svh)}.hotspot{height:25%;top:61.8%}.back-hotspot span{height:25%}}
+@media(prefers-reduced-motion:reduce){.atmosphere-layer::before,.atmosphere-layer::after,.focal-glow,.particle-field i,.orbiting-sigil,.light-sweep,.screen.is-entering .scene-art,.screen.is-leaving .scene-art,.screen.is-entering .atmosphere-layer,.screen.is-leaving .atmosphere-layer,.screen.is-entering .home-hotspots,.screen.is-entering .back-hotspot span,.message-screen.is-entering .message-art,.home-screen.is-leaving .home-hotspots,.message-screen.is-leaving .back-hotspot span{animation:none!important;transition:none!important}.particle-field{transform:none!important}}
+

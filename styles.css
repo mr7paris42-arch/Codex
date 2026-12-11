@@ -5,6 +5,7 @@ body{min-height:100svh}
 button,a{-webkit-tap-highlight-color:transparent}
 .screen{position:relative;min-height:100svh;width:100%;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 50%,#1a0e27 0%,#080611 72%);}
 .screen[hidden]{display:none}
+.screen-reader-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .scene-art,.home-hotspots,.sparkle-layer{position:absolute;left:50%;top:50%;width:min(100vw,177.7778svh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
 .scene-art{z-index:-1;background-position:center;background-repeat:no-repeat;background-size:100% 100%;animation:sceneReveal 1.2s ease both}
 .home-art{background-image:url('./01-landing-page-reference.png')}

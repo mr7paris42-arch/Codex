@@ -8,8 +8,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .screen-reader-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .scene-art,.home-hotspots,.sparkle-layer{position:absolute;left:50%;top:50%;width:min(100vw,177.7778svh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
 .scene-art{z-index:-1;background-position:center;background-repeat:no-repeat;background-size:100% 100%;animation:sceneReveal 1.2s ease both}
-.home-art{background-image:url('./01-landing-page-reference.png')}
-.message-art{background-image:url('./02-message-page-reference.png')}
+.home-art{background-image:url('./landing-scene-layered-v6.webp')}
+.message-art{background-image:url('./message-scene-layered-v6.webp')}
 .home-hotspots{z-index:3;pointer-events:none}
 .hotspot{position:absolute;top:68.1%;height:12.4%;width:26.5%;border:0;border-radius:999px;background:transparent;color:transparent;cursor:pointer;pointer-events:auto;display:grid;place-items:center;text-decoration:none;outline:none}
 .playlist-hotspot{left:23.2%}
@@ -114,4 +114,28 @@ main{position:relative;min-height:100svh;overflow:hidden}
 @media(max-width:700px){.focal-glow{opacity:.68}.light-sweep{width:28%;opacity:.36;animation-duration:24s}.particle-field.depth-near i:nth-child(5),.particle-field.depth-far i:nth-child(5){display:none}.orbiting-sigil{opacity:.45}}
 @media(max-aspect-ratio:4/5){.atmosphere-layer{width:min(100vw,177.7778svh)}.hotspot{height:25%;top:61.8%}.back-hotspot span{height:25%}}
 @media(prefers-reduced-motion:reduce){.atmosphere-layer::before,.atmosphere-layer::after,.focal-glow,.particle-field i,.orbiting-sigil,.light-sweep,.screen.is-entering .scene-art,.screen.is-leaving .scene-art,.screen.is-entering .atmosphere-layer,.screen.is-leaving .atmosphere-layer,.screen.is-entering .home-hotspots,.screen.is-entering .back-hotspot span,.message-screen.is-entering .message-art,.home-screen.is-leaving .home-hotspots,.message-screen.is-leaving .back-hotspot span{animation:none!important;transition:none!important}.particle-field{transform:none!important}}
+
+/* Individual cutouts keep the cat, headphones, volleyball and lollipop in motion. */
+.object-field{position:absolute;z-index:2;left:50%;top:50%;width:min(100vw,177.7778svh);aspect-ratio:16/9;transform:translate(-50%,-50%);pointer-events:none;overflow:visible}
+.object-layer{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;will-change:transform,opacity;filter:drop-shadow(0 0 12px #d18bff1c)}
+.object-headphones{transform-origin:20% 27%;animation:headphonesFloat 8.8s ease-in-out -2.2s infinite}
+.object-cat{transform-origin:9% 60%;animation:catFloat 10.5s ease-in-out -5.4s infinite}
+.object-volleyball{transform-origin:81% 27%;animation:ballFloat 7.6s ease-in-out -3.1s infinite}
+.object-lollipop{transform-origin:91% 54%;animation:lollipopFloat 9.4s ease-in-out -6.2s infinite}
+.screen.is-entering .object-field{animation:objectFieldIn 980ms cubic-bezier(.2,.7,.2,1) both}
+.screen.is-leaving .object-field{animation:objectFieldOut 480ms ease both}
+.message-screen.is-entering .object-headphones{animation-delay:-.4s}
+.message-screen.is-entering .object-cat{animation-delay:-1.8s}
+.message-screen.is-entering .object-volleyball{animation-delay:-3.6s}
+.message-screen.is-entering .object-lollipop{animation-delay:-5.2s}
+.sparkle-layer{z-index:3}
+.home-hotspots,.back-hotspot{z-index:4}
+@keyframes headphonesFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-3px,-4px,0) rotate(.32deg)}}
+@keyframes catFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(1px,-3px,0) rotate(.16deg)}}
+@keyframes ballFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(1px,-7px,0) rotate(.62deg)}}
+@keyframes lollipopFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(3px,-4px,0) rotate(-.62deg)}}
+@keyframes objectFieldIn{from{opacity:0;filter:blur(7px)}to{opacity:1;filter:blur(0)}}
+@keyframes objectFieldOut{to{opacity:0;filter:blur(3px)}}
+@media(max-width:700px){.object-layer{filter:drop-shadow(0 0 8px #d18bff16);animation-duration:11s}.object-headphones{animation-name:headphonesFloat}.object-cat{animation-name:catFloat}.object-volleyball{animation-name:ballFloat}.object-lollipop{animation-name:lollipopFloat}}
+@media(prefers-reduced-motion:reduce){.object-layer,.screen.is-entering .object-field,.screen.is-leaving .object-field{animation:none!important;transition:none!important;filter:none!important}.object-field{opacity:1!important}}
 

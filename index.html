@@ -9,12 +9,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=animation-experiment-1">
 </head>
 <body>
   <main>
     <section class="screen home-screen" id="home" aria-label="Welcome">
       <div class="scene-art home-art" aria-hidden="true"></div>
+      <div class="atmosphere-layer atmosphere-home" aria-hidden="true">
+        <span class="focal-glow glow-logo"></span><span class="focal-glow glow-cat"></span><span class="focal-glow glow-headphones"></span><span class="focal-glow glow-volleyball"></span><span class="focal-glow glow-candy"></span>
+        <div class="particle-field depth-field depth-far"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="particle-field depth-field depth-mid"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="particle-field depth-field depth-near"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="orbiting-sigil sigil-home-one">♫</span><span class="orbiting-sigil sigil-home-two">♡</span><span class="orbiting-sigil sigil-home-three">✦</span>
+        <span class="light-sweep"></span>
+      </div>
       <div class="sparkle-layer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="home-hotspots">
         <a class="hotspot playlist-hotspot" href="https://play.anghami.com/playlist/299512790" target="_blank" rel="noopener noreferrer" aria-label="Open my Anghami playlist"><span>Open My Anghami Playlist</span></a>
@@ -25,6 +33,14 @@
 
     <section class="screen message-screen" id="message" aria-label="A little message" hidden>
       <div class="scene-art message-art" aria-hidden="true"></div>
+      <div class="atmosphere-layer atmosphere-message" aria-hidden="true">
+        <span class="focal-glow glow-logo"></span><span class="focal-glow glow-paper"></span><span class="focal-glow glow-headphones"></span><span class="focal-glow glow-volleyball"></span><span class="focal-glow glow-candy"></span>
+        <div class="particle-field depth-field depth-far"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="particle-field depth-field depth-mid"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="particle-field depth-field depth-near"><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="orbiting-sigil sigil-message-one">✦</span><span class="orbiting-sigil sigil-message-two">♡</span><span class="orbiting-sigil sigil-message-three">♫</span>
+        <span class="light-sweep"></span>
+      </div>
       <div class="sparkle-layer message-sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <button class="back-hotspot" type="button" data-back-home aria-label="Back to home"><span>Back to Home</span></button>
     </section>
@@ -32,3 +48,4 @@
   <script src="script.js"></script>
 </body>
 </html>
+

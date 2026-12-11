@@ -30,5 +30,5 @@ button,a{-webkit-tap-highlight-color:transparent}
 .back-hotspot{position:absolute;z-index:4;left:50%;top:50%;width:min(100vw,177.7778svh);aspect-ratio:16/9;transform:translate(-50%,-50%);border:0;border-radius:0;background:transparent;color:transparent;cursor:pointer;display:block;pointer-events:none}.back-hotspot span{position:absolute;left:36.5%;top:86%;width:27%;height:12%;transform:translateY(-50%);border-radius:999px;pointer-events:auto;display:grid;place-items:center}
 @keyframes twinkle{0%,100%{opacity:.18;transform:scale(.65)}50%{opacity:1;transform:scale(1.55)}}
 @keyframes sceneReveal{from{opacity:0;filter:brightness(.55);transform:translate(-50%,-48%) scale(.985)}to{opacity:1;filter:brightness(1);transform:translate(-50%,-50%) scale(1)}}
-@media(max-aspect-ratio:4/5){.scene-art,.home-hotspots,.sparkle-layer{width:min(100vw,177.7778svh)}.hotspot{min-height:0}.back-hotspot{min-height:0}}
+@media(max-aspect-ratio:4/5){.scene-art,.home-hotspots,.sparkle-layer{width:min(100vw,177.7778svh)}.hotspot{min-height:0;height:25%;top:61.8%}.back-hotspot{min-height:0}.back-hotspot span{height:25%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
